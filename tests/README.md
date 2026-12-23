@@ -30,3 +30,13 @@ Each check prints PASS or FAIL with a short note, then a summary.
 - The game exposes test hooks on `window.__air`. They are internal and may change.
 
 Set `CHROME_PATH` to use an installed Chrome, or `THREE_DIR` to point at another copy of three.js.
+
+## Slow machines
+
+The game only moves the drone when it draws a frame, and software WebGL on a CI runner can manage about one frame a second. So checks wait for what they expect to happen (the drone is armed, it is above 0.8 m) with a time limit, using `wait_for` in `lib.py`, instead of sleeping for a fixed time. Please do the same in new checks.
+
+To see how a change behaves on a slow runner, cap the frame rate:
+
+```bash
+TEST_FPS=1 python3 suite.py keys small
+```

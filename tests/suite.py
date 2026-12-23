@@ -1,7 +1,7 @@
 # Full click-through test of AirDrone. Usage: python3 suite.py [path/to/index.html] [group ...]
 import asyncio, sys, json, time, os, traceback
 from playwright.async_api import async_playwright
-from lib import open_game, vis, btns, click_text, wait_vis, fly_demo
+from lib import open_game, vis, btns, click_text, wait_vis, fly_demo, wait_for
 
 PATH = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1].endswith('.html') else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'index.html')
 ONLY = [a for a in sys.argv[1:] if not a.endswith('.html')]
@@ -69,14 +69,17 @@ async def t_flight_keys(p):
     b, pg, logs = await open_game(p, PATH); await light(pg)
     await pg.click('#startKeys'); await asyncio.sleep(1.5)
     rec('keys: session starts', await phase(pg) == 'fly' and await vis(pg, 'hud'))
-    await key(pg, 'Space'); await asyncio.sleep(.5); armed = await ev(pg, "__air.D.armed")
-    await key(pg, 'KeyT'); await asyncio.sleep(3)
+    # wait on the drone's state, not on the clock: physics only advances per rendered frame
+    await key(pg, 'Space'); armed = await wait_for(pg, "__air.D.armed", 10)
+    await key(pg, 'KeyT'); await wait_for(pg, "__air.D.pos.y>.8", 60)
     up = await ev(pg, "__air.D.pos.y")
     rec('keys: Space arms, T takes off', armed and up > .8, f'armed={armed} y={up:.2f}')
-    await pg.keyboard.down('KeyW'); await asyncio.sleep(1.0); await pg.keyboard.up('KeyW')
-    await pg.keyboard.down('ArrowUp'); await asyncio.sleep(.8); await pg.keyboard.up('ArrowUp')
+    y0 = await ev(pg, "__air.D.pos.y")
+    await pg.keyboard.down('KeyW'); climbed = await wait_for(pg, f"__air.D.pos.y>{y0 + .3}", 40); await pg.keyboard.up('KeyW')
+    await pg.keyboard.down('ArrowUp'); await wait_for(pg, "__air.D.stats.dist>.1", 40); await pg.keyboard.up('ArrowUp')
     await pg.keyboard.down('KeyD'); await asyncio.sleep(.5); await pg.keyboard.up('KeyD')
-    rec('keys: sticks move the drone', await ev(pg, "__air.D.stats.dist") > .1, str(await ev(pg, "__air.D.stats.dist")))
+    dist = await ev(pg, "__air.D.stats.dist")
+    rec('keys: sticks move the drone', climbed and dist > .1, f'climbed={climbed} dist={dist:.2f}')
     for k in ['KeyM', 'KeyM', 'KeyM', 'KeyM', 'KeyC', 'KeyC', 'KeyC', 'KeyC', 'KeyL', 'KeyL', 'KeyB', 'KeyB', 'KeyG', 'KeyG', 'KeyN', 'Tab', 'Tab', 'KeyQ', 'KeyE', 'KeyK']:
         await key(pg, k); await asyncio.sleep(.08)
     st = await ev(pg, "[__air.state.mode,__air.state.cam,__air.state.showPaths,__air.state.hud]")
@@ -256,7 +259,7 @@ async def t_softlocks(p):
     for _ in range(2):
         await fly_demo(pg); await wait_vis(pg, 'result', 5); await click_text(pg, 'resBtns', 'Record another' if _ == 0 else 'Main menu'); await asyncio.sleep(.3)
     await pg.click('#startKeys'); await asyncio.sleep(.5)
-    await ev(pg, "()=>{__air.startTraining();}"); await asyncio.sleep(3.2)
+    await ev(pg, "()=>{__air.startTraining();}"); await wait_for(pg, "[...document.querySelectorAll('#trBtns button')].some(b=>b.textContent.includes('Deploy autonomously'))", 60)
     await click_text(pg, 'trBtns', 'Deploy autonomously'); await asyncio.sleep(.3)
     # policy skips a gate on purpose: move the drone around gate 2 so it is never crossed
     r = await ev(pg, """()=>{const A=__air,S=A.state,D=A.D;let t=0;while(t<150&&A.AUTO.phase!=='done'){S.debugSticks={thr:0,yaw:0,pitch:0,roll:0};A.simTick(1/60);t+=1/60;
@@ -292,12 +295,12 @@ async def t_small(p):
             tm = await ev(pg, "!!document.getElementById('touch')&&!document.getElementById('touch').classList.contains('hidden')")
             rec(f'{w}x{h}: touch sticks shown on a touch screen', tm)
             if tm:
-                await pg.tap('#tArm'); await asyncio.sleep(.3); a = await ev(pg, "__air.D.armed")
+                await pg.tap('#tArm'); a = await wait_for(pg, "__air.D.armed", 10)
                 box = await pg.locator('#tpL').bounding_box()
                 cx, cy = box['x'] + box['width'] / 2, box['y'] + box['height'] / 2
                 await pg.evaluate("""([x,y])=>{const el=document.getElementById('tpL');const o={pointerId:7,bubbles:true,clientX:x,clientY:y,pointerType:'touch'};el.dispatchEvent(new PointerEvent('pointerdown',o));
                   window.dispatchEvent(new PointerEvent('pointermove',{...o,clientY:y-60}));}""", [cx, cy])
-                await asyncio.sleep(2.5); y = await ev(pg, "__air.D.pos.y")
+                await wait_for(pg, "__air.D.pos.y>.5", 60); y = await ev(pg, "__air.D.pos.y")
                 await pg.evaluate("()=>window.dispatchEvent(new PointerEvent('pointerup',{pointerId:7,bubbles:true}))")
                 rec(f'{w}x{h}: touch arm and left stick climb', a and y > .5, f'armed={a} y={y:.2f}')
                 await pg.tap('#hudPause'); await asyncio.sleep(.4)

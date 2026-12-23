@@ -21,7 +21,7 @@ async def main():
       res.append((r,await pg.evaluate("document.getElementById('resTitle').textContent")))
       await asyncio.sleep(.3);await click_text(pg,'resBtns','Record another' if k<2 else 'Train policy');await asyncio.sleep(.4)
     for x in res:print('rush demo',x)
-    await asyncio.sleep(3);await click_text(pg,'trBtns','Deploy autonomously');await asyncio.sleep(.3)
+    await wait_for(pg,"[...document.querySelectorAll('#trBtns button')].some(b=>b.textContent.includes('Deploy autonomously'))",60);await click_text(pg,'trBtns','Deploy autonomously');await asyncio.sleep(.3)
     dep=await pg.evaluate("""()=>{const A=__air,S=A.state,D=A.D;let t=0;while(t<150&&A.AUTO.phase!=='done'){S.debugSticks={thr:0,yaw:0,pitch:0,roll:0};A.simTick(1/60);t+=1/60;}S.debugSticks=null;return [t.toFixed(1),D.crashed,D.crashReason,S.nextGate]}""")
     await wait_vis(pg,'result',5);print('rush deploy',dep,await pg.evaluate("[document.getElementById('resTitle').textContent,document.getElementById('stamp').textContent]"))
     # barrel roll

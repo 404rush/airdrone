@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Two keyboard checks failed on GitHub Actions. They held keys for a fixed number of seconds, but a runner drawing about one frame a second only flew a fraction of that. Flight checks now wait for the drone to reach the expected state, and `TEST_FPS` caps the frame rate so slow runners can be tested locally.
+
 ## 6.0.0, 2026-12-09
 
 First public release.
