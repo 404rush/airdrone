@@ -28,7 +28,7 @@ The in-game hint for this one is in the console: `AirDrone.help()` ends with "Th
 
 **What happens:** the drone does a full roll in under a second, with a chime and the message "Barrel roll ﹏𓊝﹏". The roll only changes how the drone looks, not the physics, so it can't make you crash.
 
-You need to be armed and above about 1.6 m. Lower than that, you get "Climb above 1.5 m first" (the message rounds the height down a little). The arrow keys in the code also nudge the drone slightly. B normally toggles the detection boxes, but the roll toggles them back, so they end up as they were.
+You need to be armed and above 1.5 m. Lower than that, you get "Climb above 1.5 m first". The arrow keys in the code also nudge the drone slightly. B normally toggles the detection boxes, but the roll toggles them back, so they end up as they were.
 
 ### Bullseye
 

@@ -1095,7 +1095,7 @@ const COURSES=[
   {id:'highlow',num:'04',name:'High-low crosswind',desc:'Climb over the container stack, then thread a low gate in fan crosswind.',gates:[{x:-8,z:10,h:1.4},{x:6,z:4,h:5.5},{x:5,z:-6,h:6.8},{x:-2,z:-10.5,h:1.3},{x:-16,z:-3,h:3}],minDist:2},
 ];
 // unlisted test point: type the builder's name on the test card to add it
-const RUSH_COURSE={id:'rush',num:'05',name:'Rush hour',desc:'Unlisted. Seven tight gates, two of them high, all in fan crosswind. ﹏𓊝﹏',gates:[{x:-12,z:12.5,h:1.2},{x:-2,z:7,h:3.8},{x:10,z:6,h:1.3},{x:19,z:-3,h:6.5},{x:9,z:-9,h:1.2},{x:-3,z:-10,h:4.2},{x:-17,z:-6,h:1.4}],minDist:2};
+const RUSH_COURSE={id:'rush',num:'05',name:'Rush hour',desc:'Unlisted. Seven tight gates, three of them high, all in fan crosswind. ﹏𓊝﹏',gates:[{x:-12,z:12.5,h:1.2},{x:-2,z:7,h:3.8},{x:10,z:6,h:1.3},{x:19,z:-3,h:6.5},{x:9,z:-9,h:1.2},{x:-3,z:-10,h:4.2},{x:-17,z:-6,h:1.4}],minDist:2};
 const EGG={buf:'',k:0,roll:0,night:false,rush:false};
 try{EGG.rush=localStorage.getItem('airdrone_rush')==='1';}catch(e){}
 if(EGG.rush)COURSES.push(RUSH_COURSE);
@@ -1436,7 +1436,7 @@ function unlockRush(){
   setCourse('rush');renderCourses();$('loadMsg').textContent='Unlisted test point 05 added to the card. Good luck. ﹏𓊝﹏';
   sfx.init();sfx.chime();}
 function barrelRoll(){
-  if(!D.armed||D.landed||D.crashed||D.pos.y<1.6){flash('Climb above 1.5 m first',1400);return;}
+  if(!D.armed||D.landed||D.crashed||D.pos.y<1.5){flash('Climb above 1.5 m first',1400);return;}
   EGG.roll=1e-4;sfx.chime();flash('Barrel roll ﹏𓊝﹏',1400);}
 function nightShift(){
   EGG.night=!EGG.night;

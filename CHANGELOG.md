@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Fixed
+- The barrel roll asked you to climb above 1.5 m but actually needed 1.6 m. It now starts at 1.5 m, as the message says.
+- The Rush hour course description said two of its gates were high. Three are.
 - Two keyboard checks failed on GitHub Actions. They held keys for a fixed number of seconds, but a runner drawing about one frame a second only flew a fraction of that. Flight checks now wait for the drone to reach the expected state, and `TEST_FPS` caps the frame rate so slow runners can be tested locally.
 
 ## 6.0.0, 2026-12-09
