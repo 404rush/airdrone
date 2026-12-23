@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use AirDrone in research or teaching, please cite it like this."
+title: "AirDrone: a hand-tracked drone autonomy lab in the browser"
+type: software
+authors:
+  - family-names: Giri
+    given-names: Arush
+    alias: rush
+repository-code: "https://github.com/404rush/airdrone"
+license: MIT
+version: 6.0.0
+date-released: "2026-12-09"
+keywords:
+  - imitation learning
+  - learning from demonstration
+  - drone
+  - quadcopter
+  - hand tracking
+  - human-in-the-loop
+  - three.js
+  - mediapipe
+abstract: >-
+  A browser-based simulator in which a person flies a quadcopter with webcam
+  hand tracking, records demonstrations of a gate course, fits a flight policy
+  to them, and corrects the policy by taking over during autonomous runs.

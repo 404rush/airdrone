@@ -1,0 +1,12 @@
+{
+  "name": "airdrone-tests",
+  "private": true,
+  "description": "Browser tests for AirDrone. The game itself has no build step and no dependencies to install.",
+  "scripts": {
+    "test": "python3 suite.py",
+    "test:eggs": "python3 eggs.py"
+  },
+  "devDependencies": {
+    "three": "0.160.0"
+  }
+}

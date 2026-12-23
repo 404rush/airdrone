@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="rush">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#dfe1db">
+<title>Off course, AirDrone</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@1,135,800&family=B612:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Egyptian+Hieroglyphs&text=%F0%93%8A%9D&display=swap" rel="stylesheet">
+<style>
+  :root{--grey:#dfe1db;--grid:#d0d4cc;--ink:#17191a;--ink-2:#4a504c;--mag:#d63fd0;--mag-text:#a6309f;--cyan:#2fb3dc;--gate:#f2641c}
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%}
+  body{display:grid;place-items:center;padding:24px;color:var(--ink);font:16px/1.5 B612,system-ui,sans-serif;
+    background-color:var(--grey);background-image:linear-gradient(var(--grid) 1.5px,transparent 1.5px),linear-gradient(90deg,var(--grid) 1.5px,transparent 1.5px);background-size:40px 40px}
+  main{width:min(560px,100%)}
+  svg.plan{display:block;width:100%;height:auto;margin-bottom:18px}
+  .lockup{display:flex;align-items:center;gap:10px;font:italic 800 26px/1 Anybody,B612,sans-serif;font-stretch:135%;margin-bottom:26px}
+  .lockup svg{width:32px;height:32px}
+  h1{font:italic 800 40px/1.1 Anybody,B612,sans-serif;font-stretch:135%;letter-spacing:-.01em;margin-bottom:12px}
+  p{color:var(--ink-2);max-width:44ch}
+  .row{display:flex;justify-content:space-between;align-items:center;margin-top:26px}
+  a.btn{display:inline-block;background:var(--ink);color:#f6f6f2;text-decoration:none;padding:11px 18px;border-radius:3px;font-weight:700}
+  a.btn:hover{background:#2c3032}
+  a.btn:focus-visible{outline:2px solid var(--mag);outline-offset:3px}
+  .sign{color:#7d837d;font:15px 'Noto Sans Egyptian Hieroglyphs','Segoe UI Historic','Segoe UI Symbol',sans-serif}
+  @media (max-width:480px){h1{font-size:30px}}
+</style>
+</head>
+<body>
+  <main>
+    <div class="lockup">
+      <svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="56" fill="#d63fd0"/><g transform="translate(19.2 19.2) scale(.85)"><g fill="#ef9fea"><circle cx="68" cy="68" r="50"/><circle cx="188" cy="68" r="50"/><circle cx="68" cy="188" r="50"/><circle cx="188" cy="188" r="50"/></g><path d="M68 68 188 188M188 68 68 188" stroke="#17191a" stroke-width="16" stroke-linecap="round"/><g fill="#17191a"><circle cx="68" cy="68" r="11"/><circle cx="188" cy="68" r="11"/><circle cx="68" cy="188" r="11"/><circle cx="188" cy="188" r="11"/><rect x="105" y="92" width="46" height="72" rx="19"/></g><circle cx="128" cy="111" r="9" fill="#d63fd0"/></g></svg>
+      <span>airdrone</span>
+    </div>
+    <!-- the learned line swerves under the gate instead of through it -->
+    <svg class="plan" viewBox="0 0 560 140" aria-hidden="true">
+      <g transform="translate(330 52) rotate(90)"><rect x="-38" y="-5" width="76" height="10" rx="2" fill="#f2641c"/><rect x="-46" y="-10" width="20" height="20" fill="#17191a"/><rect x="26" y="-10" width="20" height="20" fill="#17191a"/><rect x="-41" y="-5" width="10" height="10" fill="#f6f6f2"/><rect x="31" y="-5" width="10" height="10" fill="#f6f6f2"/></g>
+      <path d="M6 112C120 112 220 112 300 110S420 104 480 62" fill="none" stroke="#d63fd0" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="480" cy="62" r="11" fill="#17191a"/>
+    </svg>
+    <h1>Missed the gate.</h1>
+    <p>There's no page at this address. The geofence caught the drone before it hit the net, so nothing's broken. Head back to the hangar.</p>
+    <div class="row">
+      <a class="btn" href="/">Back to the hangar</a>
+      <span class="sign" title="sign of creation">﹏𓊝﹏</span>
+    </div>
+  </main>
+</body>
+</html>

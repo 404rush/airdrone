@@ -1,0 +1,9 @@
+tests
+docs
+.github
+CHANGELOG.md
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md
+SECURITY.md
+CITATION.cff
+.editorconfig

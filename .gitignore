@@ -1,0 +1,18 @@
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Vercel
+.vercel/
+
+# test tooling
+node_modules/
+tests/node_modules/
+tests/output/
+__pycache__/
+*.pyc
+.env
+.env.*
